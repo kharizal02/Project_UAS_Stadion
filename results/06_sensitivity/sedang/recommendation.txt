@@ -1,0 +1,4 @@
+Target: mean wait <180 s; pooled service level >=95%.
+Recommended: S5
+Minimum staff among qualifying scenarios; tie broken by mean wait.
+Assumption-based model, not empirical stadium validation.

@@ -1,0 +1,2 @@
+scenario,staff,queue,n,risk_wait_180_pct,n_wait_ge_180,service_level_pct,mean_wait_s,p95_wait_s,max_wait_s,max_queue,util_pct,mean_system_s,mean_service_s,arrival_after_kickoff_pct,late_pct,pre_kickoff_missed_pct,throughput_per_hour
+S1,2,separate,1030,34.1747572815534,352,65.8252427184466,159.44184926194097,518.0043964485208,569.239037724511,121,52.03165744111338,168.5347602710676,9.092911009126613,10.970873786407767,22.135922330097088,12.540894220283533,412.0

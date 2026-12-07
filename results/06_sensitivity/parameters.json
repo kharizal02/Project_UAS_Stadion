@@ -1,0 +1,27 @@
+{
+  "reps_per_scenario": 10000,
+  "conditions": {
+    "cepat": {
+      "mu": 6,
+      "sigma": 2,
+      "min": 2,
+      "max": 12
+    },
+    "sedang": {
+      "mu": 9,
+      "sigma": 2,
+      "min": 5,
+      "max": 15
+    },
+    "lambat": {
+      "mu": 12,
+      "sigma": 3,
+      "min": 5,
+      "max": 22
+    }
+  },
+  "wait_threshold_s": 180,
+  "service_level_target_pct": 95,
+  "sensitivity_experiments": 180000,
+  "note": "Nominal assumed truncated Normal; main uses fitted synthetic parameters."
+}

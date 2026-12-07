@@ -1,0 +1,21 @@
+{
+  "source": "synthetic single session; fit is diagnostic only",
+  "arrival_model": "Poisson per minute, local Exponential gaps; lambda from Figure 12 Group 2",
+  "expected_count": 1027.999,
+  "observed_synthetic_count": 1030,
+  "rescaled_gap_mean": 0.9973453090762776,
+  "rescaled_gap_KS_D": 0.025620196160714065,
+  "service_model": "truncated normal",
+  "service_generator": {
+    "mu": 9,
+    "sigma": 2,
+    "min": 5,
+    "max": 15
+  },
+  "service_fit": {
+    "mu": 8.998252348192942,
+    "sigma": 1.969628163309014
+  },
+  "mc_parameter_policy": "retain Figure 12 intensities and use fitted service parameters from synthetic sample; not empirical evidence",
+  "note": "KS D descriptive only; no ordinary p-value for fitted parameters or finite-window censored arrival process."
+}

@@ -1,0 +1,49 @@
+69 [46. 46. 46.]
+118 [123. 175. 215.]
+170 [188. 128. 188.]
+221 [177. 223. 101.]
+284 [253. 125. 114.]
+sum [1392.787 1027.999  778.528  534.91   274.545] peak [24.6625 20.107  15.322  10.675   4.877 ] time [-10  -9  -9 -10 -10]
+Data satu sesi: 1030 penonton. Ekspektasi: 1027.999. Belum DES.
+{
+  "source": "synthetic single session; fit is diagnostic only",
+  "arrival_model": "Poisson per minute, local Exponential gaps; lambda from Figure 12 Group 2",
+  "expected_count": 1027.999,
+  "observed_synthetic_count": 1030,
+  "rescaled_gap_mean": 0.9973453090762776,
+  "rescaled_gap_KS_D": 0.025620196160714065,
+  "service_model": "truncated normal",
+  "service_generator": {
+    "mu": 9,
+    "sigma": 2,
+    "min": 5,
+    "max": 15
+  },
+  "service_fit": {
+    "mu": 8.998252341443857,
+    "sigma": 1.9696281262942932
+  },
+  "mc_parameter_policy": "retain Figure 12 intensities and use fitted service parameters from synthetic sample; not empirical evidence",
+  "note": "KS D descriptive only; no ordinary p-value for fitted parameters or finite-window censored arrival process."
+}
+scenario    n  mean_wait_s  n_wait_ge_180  service_level_pct
+      S1 1030   159.441849            352          65.825243
+scenario    n  mean_wait_s  n_wait_ge_180  service_level_pct
+      S1 1030   159.441849            352          65.825243
+      S2 1030     5.150981              0         100.000000
+      S3 1030     0.934702              0         100.000000
+      S4 1030   158.885025            351          65.922330
+      S5 1030     4.515550              0         100.000000
+      S6 1030     0.581991              0         100.000000
+Completed 100
+Completed 1000
+Completed 10000
+Total experiments: 60000
+ reps scenario  staff  mean_wait_s  mean_wait_ci95  mean_system_s  mean_session_p95_s  risk_wait_180_pct  service_level_pct  session_success_pct  max_queue  util_pct  meets_target
+10000       S1      2   161.534522        0.699506     170.628229          531.057152          35.190634          64.809366                 0.01   124.2482 51.934471         False
+10000       S2      3     8.135506        0.097383      17.229213           39.076448           0.000486          99.999514               100.00    18.8481 34.623013          True
+10000       S3      4     1.086647        0.006571      10.180355            7.888080           0.000000         100.000000               100.00     7.3706 25.967262          True
+10000       S4      2   161.050112        0.699627     170.143820          530.863788          35.146853          64.853147                 0.01   124.1210 51.934493         False
+10000       S5      3     7.669294        0.097289      16.763001           37.926417           0.000204          99.999796               100.00    18.5800 34.623014          True
+10000       S6      4     0.806234        0.006242       9.899942            5.669038           0.000000         100.000000               100.00     7.1132 25.967262          True
+Recommended: S5
