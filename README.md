@@ -55,9 +55,6 @@ Threshold 180 detik: gagal jika Wq >= 180 s, sukses jika Wq < 180 s. Target mean
 
 Baseline DES: 415/1030 penonton >=180 s; service level 65,83%, mean wait 159,44 s. MC 10.000 per skenario merekomendasikan S5 (3 petugas, antrean tunggal); S6 tercepat tetapi membutuhkan 4 petugas. Hasil hanya berlaku di bawah asumsi model.
 
-## Verifikasi dan pertanggungjawaban
-Python, NumPy, pandas, SciPy, Matplotlib, Pillow, Numba. Bantuan ChatGPT untuk implementasi dan dokumentasi. Anggota kelompok wajib memeriksa dan memahami kode. Eksekusi 60.000 eksperimen selesai dan tahap analisis dijalankan sampai grafik lengkap. Tidak ada klaim optimasi biaya atau kondisi aktual Camp Nou.
-
 ## Analisis sensitivitas
 `python 08_sensitivity.py --reps 10000` menjalankan 180.000 eksperimen tambahan (3 kondisi x 6 skenario x 10.000). Hasil utama 60.000 eksperimen tetap terpisah. Kondisi sensitivitas menggunakan parameter asumsi nominal: cepat (6,2,2,12), sedang (9,2,5,15), lambat (12,3,5,22), dalam detik (mu,sigma,min,max). Kondisi sedang sensitivitas tidak identik dengan hasil utama yang memakai parameter fitting sintetis. Seed kedatangan dan routing sama lintas kondisi; hasil sampling pelayanan memakai seed sama. Target tetap 180 detik dan service level 95%. Untuk demo sensitivitas gunakan --reps 100; akan menimpa hasil sensitivitas saja.
 
