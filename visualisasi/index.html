@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo Simulasi Stadion | Kelompok 1</title>
+<link rel="stylesheet" href="demo.css">
+<header>
+<h1>Simulasi Antrean Stadion</h1>
+<p>Kelompok 1 · Discrete-Event Simulation · Replay data sintetis satu sesi (1.030 penonton)</p>
+</header>
+<main>
+<div class="notice" id="loadbox">
+    <b>Memuat CSV project</b>
+    <p id="loadstatus">Pilih folder Project_UAS_Stadion yang sudah diekstrak. Tidak perlu server atau menjalankan simulasi Python.</p>
+    <input type="file" id="folder" webkitdirectory multiple>
+</div>
+<nav id="tabs" hidden>
+    <button data-tab="des" class="active">DES — Animasi</button>
+    <button data-tab="mc">Monte Carlo</button>
+    <button data-tab="sens">Sensitivitas</button>
+    <button data-tab="raw">Data mentah</button>
+</nav>
+<section id="des" hidden>
+<div class="controls">
+<button class="primary" id="play">▶ Putar</button>
+<button id="reset">↺ Reset</button>
+<label>Kecepatan <select id="speed">
+<option value="1">1×</option>
+<option value="30">30×</option>
+<option value="60">60×</option>
+<option value="120" selected>120×</option>
+<option value="240">240×</option>
+</select>
+</label>
+<button id="peak">Ke −30 menit</button>
+<button id="kick">Kickoff</button>
+<button id="finish">Hasil akhir</button>
+<button id="full">Layar penuh</button>
+<div class="timeline">
+<span id="clock">
+</span>
+<input id="seek" type="range" min="0" max="9000" step="0.1" value="0">
+</div>
+</div>
+<div class="panels" id="panels">
+</div>
+<div class="legend">
+<span>🟠 Menunggu</span>
+<span>🔵 Dilayani</span>
+<span>🟢 Selesai</span> Setiap titik = satu penonton. Posisi visual bersifat skematis; waktu dan status mengikuti CSV.</div>
+<footer>Data: Project_UAS_Stadion.zip / results/03_des_scenarios/S1–S6_detail.csv. Replay DES, bukan pembangkitan ulang atau hasil Monte Carlo. Kickoff = t 7.200 detik. Sumber profil: Serra-Burriel et al. (2024), Figure 12 Group 2.</footer>
+</section>
+<section id="mc" class="panel" hidden>
+    <h2>Monte Carlo — hasil replikasi tersimpan</h2>
+    <p>Checkpoint kumulatif, bukan simulasi ulang.</p>
+    <div class="controls">
+        <label>Replikasi per skenario <select id="reps"></select></label>
+        <button id="mcplay">▶ Putar checkpoint</button>
+        <label>Histogram akhir <select id="histselect"></select></label>
+    </div>
+    <p id="mccount"></p>
+    <div id="mctable"></div>
+    <div class="plots"><div><h3>Mean waktu tunggu (detik)</h3><div id="mcbars"></div></div><div><h3>Konvergensi S1 (detik)</h3><svg id="conv" viewBox="0 0 480 220"></svg></div></div>
+    <h3 id="histtitle"></h3><svg id="hist" viewBox="0 0 900 230" style="width:100%;max-height:290px"></svg>
+    <footer>Sumber: results/05_final_analysis/convergence.csv dan results/04_monte_carlo/S*_histogram.csv. Histogram adalah seluruh penonton pada eksperimen akhir, bukan mean per replikasi.</footer>
+</section>
+<section id="sens" class="panel" hidden>
+    <h2>Analisis sensitivitas</h2>
+    <label>Kondisi pelayanan <select id="condition"><option>cepat</option><option selected>sedang</option><option>lambat</option></select></label>
+    <p id="sensparam"></p><div id="senstable"></div><h3>Mean waktu tunggu (detik)</h3><div id="sensbars"></div><h3 id="recommend"></h3>
+    <footer>Sumber: results/06_sensitivity/summary.csv, parameters.json, recommendation.csv. Target: mean &lt; 180 detik dan SL ≥ 95%.</footer>
+</section>
+<section id="raw" class="panel" hidden>
+    <h2>Data mentah sebelum DES</h2><p id="rawcount"></p><div style="max-height:65vh;overflow:auto" id="rawtable"></div>
+    <footer>Sumber: data/raw_single_session.csv. Seluruh waktu dalam detik sejak awal sesi.</footer>
+</section>
+</main>
+<script src="demo.js"></script>
+</html>
